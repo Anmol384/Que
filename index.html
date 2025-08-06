@@ -1,0 +1,40 @@
+-- Step 1: Create Departments table
+CREATE TABLE Departments5 (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50) UNIQUE NOT NULL
+);
+
+-- Step 2: Create Courses table
+CREATE TABLE Courses5 (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(100) NOT NULL,
+    dept_id INT NOT NULL,
+    CONSTRAINT fk_courses5_departments5
+        FOREIGN KEY (dept_id)
+        REFERENCES Departments5(dept_id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+
+-- Step 3: Insert Departments
+INSERT INTO Departments5 (dept_id, dept_name) VALUES
+(1, 'Computer Science'),
+(2, 'Electrical'),
+(3, 'Mechanical'),
+(4, 'Civil'),
+(5, 'Electronics');
+
+-- Step 4: Insert Courses
+INSERT INTO Courses5 (course_id, course_name, dept_id) VALUES
+(101, 'DBMS', 1),
+(102, 'Operating Systems', 1),
+(103, 'Data Structures', 1),
+(201, 'Power Systems', 2),
+(202, 'Digital Circuits', 2),
+(203, 'Control Systems', 2),
+(301, 'Thermodynamics', 3),
+(302, 'Fluid Mechanics', 3),
+(401, 'Structural Engineering', 4),
+(402, 'Surveying', 4),
+(501, 'Embedded Systems', 5),
+(502, 'VLSI Design', 5);
